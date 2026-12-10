@@ -2,14 +2,12 @@ name: NAYNAY Android APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,16 +23,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract NAYNAY project archive
+      - name: Extract NAYNAY v1.2 source
         run: |
-          unzip -q NAYNAY-v1.1-Pink-Icon-GitHub-Project.zip -d /tmp/naynay
-          cp -a /tmp/naynay/. .
+          unzip -q NAYNAY-v1.2.0-Source.zip -d /tmp/naynay-v1.2
+          cp -a /tmp/naynay-v1.2/. .
 
-      - name: Build Android APK
+      - name: Build debug APK
         run: gradle assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NAYNAY-APK-v1.1
+          name: NAYNAY-APK-v1.2.0
           path: app/build/outputs/apk/debug/app-debug.apk
