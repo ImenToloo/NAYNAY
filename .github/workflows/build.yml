@@ -23,10 +23,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract NAYNAY v1.2 source
+      - name: Extract NAYNAY v1.3 source
         run: |
-          unzip -q NAYNAY-v1.2.0-Source.zip -d /tmp/naynay-v1.2
-          cp -a /tmp/naynay-v1.2/. .
+          unzip -q NAYNAY-v1.3.0-Source.zip -d /tmp/naynay-v1.3
+          cp -a /tmp/naynay-v1.3/. .
 
       - name: Build debug APK
         run: gradle assembleDebug
@@ -34,5 +34,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NAYNAY-APK-v1.2.0
+          name: NAYNAY-APK-v1.3.0
           path: app/build/outputs/apk/debug/app-debug.apk
